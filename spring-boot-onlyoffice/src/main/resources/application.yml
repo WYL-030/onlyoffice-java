@@ -1,0 +1,63 @@
+# 独立应用的默认地址和运行参数。author(WangYunL)
+server:
+  port: ${ONLYOFFICE_APP_PORT:8095}
+  # 本机访问由原始连接地址判定。author(WangYunL)
+  forward-headers-strategy: none
+  error:
+    include-message: never
+spring:
+  application:
+    name: onlyoffice-java
+  # 个人收藏和最近打开使用独立数据表，本机默认使用文件型 H2。@author WangYunL
+  datasource:
+    url: ${ONLYOFFICE_WORKSPACE_DB_URL:jdbc:h2:file:${onlyoffice.storage-directory}/workspace-activity}
+    username: ${ONLYOFFICE_WORKSPACE_DB_USER:sa}
+    password: ${ONLYOFFICE_WORKSPACE_DB_PASSWORD:}
+    hikari:
+      connection-timeout: 5000
+  security:
+    user:
+      name: ${ONLYOFFICE_APP_USERNAME:onlyoffice}
+  servlet:
+    multipart:
+      # 路由选定后再解析表单，使越限错误进入现有 API 413 处理。@author WangYunL
+      resolve-lazily: true
+      max-file-size: ${onlyoffice.max-file-size-mb}MB
+      max-request-size: ${ONLYOFFICE_MAX_REQUEST_SIZE:101MB}
+onlyoffice:
+  external-url-allow-hosts: ${ONLYOFFICE_EXTERNAL_URL_ALLOW_HOSTS:}
+  external-download-connect-timeout-seconds: ${ONLYOFFICE_EXTERNAL_DOWNLOAD_CONNECT_TIMEOUT_SECONDS:10}
+  external-download-read-timeout-seconds: ${ONLYOFFICE_EXTERNAL_DOWNLOAD_READ_TIMEOUT_SECONDS:60}
+  document-server-url: ${ONLYOFFICE_DOCUMENT_SERVER_URL:http://localhost:8088}
+  document-server-internal-url: ${ONLYOFFICE_DOCUMENT_SERVER_INTERNAL_URL:${onlyoffice.document-server-url}}
+  callback-base-url: ${ONLYOFFICE_CALLBACK_BASE_URL:http://host.docker.internal:${server.port}}
+  jwt-secret: ${ONLYOFFICE_JWT_SECRET:}
+  jwt-header: ${ONLYOFFICE_JWT_HEADER:Authorization}
+  storage-directory: ${ONLYOFFICE_STORAGE_DIRECTORY:./data}
+  max-file-size-mb: ${ONLYOFFICE_MAX_FILE_SIZE_MB:100}
+  session-ttl-seconds: ${ONLYOFFICE_SESSION_TTL_SECONDS:86400}
+  status-poll-interval-millis: ${ONLYOFFICE_STATUS_POLL_INTERVAL_MILLIS:2000}
+  callback-allowed-origins: ${ONLYOFFICE_CALLBACK_ALLOWED_ORIGINS:}
+workspace:
+  access-mode: ${ONLYOFFICE_ACCESS_MODE:local}
+  # 小米 OCR 使用工作台后端可访问的 Ollama 根地址。@author WangYunL
+  ocr:
+    # 允许系统设置使用部署指定的额外 OCR 服务源，多个地址用逗号分隔。@author WangYunL
+    allowed-origins: ${ONLYOFFICE_OCR_ALLOWED_ORIGINS:}
+    xiaomi-url: ${ONLYOFFICE_XIAOMI_OCR_URL:http://127.0.0.1:11434}
+    xiaomi-model: ${ONLYOFFICE_XIAOMI_OCR_MODEL:longwayxu/xiaomi-ocr-0:bf16}
+    xiaomi-timeout-seconds: ${ONLYOFFICE_XIAOMI_OCR_TIMEOUT_SECONDS:120}
+    # MinerU 使用自建 Tasks API 根地址，超时覆盖单张图的上传、识别和结果读取。@author WangYunL
+    mineru-url: ${ONLYOFFICE_MINERU_OCR_URL:http://127.0.0.1:8000}
+    mineru-api-key: ${ONLYOFFICE_MINERU_OCR_API_KEY:}
+    mineru-timeout-seconds: ${ONLYOFFICE_MINERU_OCR_TIMEOUT_SECONDS:120}
+    # PaddleX 通用 OCR 服务使用整页请求及原图坐标。@author WangYunL
+    paddle-url: ${ONLYOFFICE_PADDLE_OCR_URL:http://127.0.0.1:8082}
+    paddle-timeout-seconds: ${ONLYOFFICE_PADDLE_OCR_TIMEOUT_SECONDS:60}
+  accounts:
+    writer:
+      name: ${ONLYOFFICE_WRITER_NAME:writer}
+      password: ${ONLYOFFICE_WRITER_PASSWORD:}
+    reviewer:
+      name: ${ONLYOFFICE_REVIEWER_NAME:reviewer}
+      password: ${ONLYOFFICE_REVIEWER_PASSWORD:}

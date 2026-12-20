@@ -1,0 +1,53 @@
+/* 在线编辑器沿用工作台主题；独立页占满视口，内嵌页沿用 Art 内容区的边距。@author WangYunL */
+.editor-page {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--office-surface);
+    color: var(--office-ink);
+}
+.editor-page--inline {
+    height: 75dvh;
+    min-height: 500px;
+    margin-top: var(--office-gap);
+    overflow: hidden;
+    border: 1px solid var(--office-line);
+    border-radius: var(--office-card-radius);
+}
+.editor-toolbar { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 18px; border-bottom: 1px solid var(--office-line); }
+.editor-toolbar .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 5px 11px;
+    border: 1px solid var(--el-border-color, var(--office-line));
+    border-radius: var(--office-control-radius);
+    color: var(--office-ink);
+    background: var(--office-surface);
+    font: inherit;
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.editor-toolbar .button--quiet:hover:not(:disabled) { color: var(--office-accent); background: var(--office-accent-soft); }
+.editor-toolbar .button--primary { border-color: var(--office-accent); background: var(--office-accent); color: var(--el-color-white, #fff); }
+.editor-toolbar .button--primary:hover:not(:disabled) { border-color: var(--office-accent-hover); background: var(--office-accent-hover); }
+.editor-toolbar .button:focus-visible { outline: 2px solid var(--office-accent); outline-offset: 2px; }
+.editor-toolbar .button:disabled { opacity: .6; cursor: default; }
+.editor-identity { display: flex; align-items: center; gap: 10px; flex: 1 1 220px; min-width: 0; }
+.editor-identity h1 { margin: 0; overflow: hidden; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+.editor-mode { flex: none; padding: 3px 6px; border-radius: 4px; background: var(--office-accent-soft); color: var(--office-accent); font-size: 12px; }
+.editor-status { margin: 0; color: var(--office-muted); font-size: 13px; overflow-wrap: anywhere; }
+.editor-status[data-tone="error"], .editor-notice[data-tone="error"] { color: var(--office-error); }
+.editor-status[data-tone="success"] { color: var(--office-success); }
+.editor-frame { position: relative; min-height: 0; display: flex; background: var(--office-page); }
+.editor-host { width: 100%; height: 100%; }
+.editor-notice { position: absolute; z-index: 1; display: grid; place-items: center; inset: 0; padding: 30px; background: var(--office-page); color: var(--office-muted); text-align: center; line-height: 1.7; overflow-wrap: anywhere; }
+
+@media (max-width: 700px) {
+    .editor-toolbar { gap: 8px; padding-inline: 10px; }
+    .editor-identity { min-width: 160px; }
+}

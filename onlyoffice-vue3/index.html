@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ONLYOFFICE 文档工作台，支持文档和报告的在线操作。">
+    <title>文档工作台 · ONLYOFFICE</title>
+    <style>
+        html { background-color: #fafbfc; }
+        html.dark { background-color: #070707; }
+    </style>
+    <script>
+        // 首次绘制前沿用 Art Design Pro 的主题存储键。@author WangYunL
+        try {
+            if (localStorage.getItem('sys-theme') === 'dark') document.documentElement.classList.add('dark');
+        } catch {
+            // 禁用本地存储的浏览器继续使用默认背景。
+        }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+    <!-- Vue 3 挂载入口。@author WangYunL -->
+    <div id="app"></div>
+    <noscript>请启用 JavaScript 后使用文档工作台。</noscript>
+</body>
+</html>

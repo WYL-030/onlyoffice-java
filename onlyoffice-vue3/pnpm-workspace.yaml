@@ -1,0 +1,11 @@
+# 仅运行 Vite、Sass 文件监听与 Tailwind 所需的原生依赖安装脚本。@author WangYunL
+allowBuilds:
+  '@parcel/watcher': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  # 使用已发布的浏览器文件，安装时跳过捐赠提示脚本。@author WangYunL
+  tesseract.js: false
+  # Element Plus 依赖的 vue-demi 在安装时选择本工程的 Vue 3 适配入口。@author WangYunL
+  vue-demi: true
+# 直接使用当前执行的 pnpm，开发机与镜像按 package.json 指定的版本安装。
+pmOnFail: ignore

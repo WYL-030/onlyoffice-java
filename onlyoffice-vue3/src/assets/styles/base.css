@@ -1,0 +1,74 @@
+/* 业务界面使用 Art Design Pro 和 Element Plus 的主题变量。@author WangYunL */
+:root {
+    --office-page: var(--default-bg-color, #fafbfc);
+    --office-surface: var(--default-box-color, #fff);
+    --office-ink: var(--el-text-color-primary, var(--art-gray-900, #323251));
+    --office-muted: var(--art-gray-700, var(--el-text-color-regular, #4d5875));
+    --office-line: var(--default-border, #e2e8ee);
+    --office-dashed: var(--default-border-dashed, #dbdfe9);
+    --office-table-head: var(--art-gray-100, #f9fafb);
+    --office-hover: var(--art-hover-color, #edeff0);
+    --office-accent: var(--theme-color, var(--el-color-primary, #4c6ef5));
+    --office-accent-hover: var(--el-color-primary-dark-2, var(--office-accent));
+    --office-accent-soft: var(--el-color-primary-light-9, #eef1ff);
+    --office-error: var(--el-color-danger, #b43f43);
+    --office-success: var(--el-color-success, #147652);
+    --office-card-radius: calc(var(--custom-radius, 0.875rem) / 2 + 2px);
+    --office-control-radius: var(--el-border-radius-base, 6px);
+    --office-gap: 16px;
+}
+
+.notice {
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid var(--office-line);
+    border-radius: var(--office-control-radius);
+    background: var(--office-surface);
+    color: var(--office-accent);
+    font-size: 14px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.notice[data-tone="error"] { color: var(--office-error); }
+.notice[data-tone="success"] { color: var(--office-success); }
+
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; gap: 12px 16px; }
+.form-grid label { display: grid; gap: 5px; min-width: 0; font-size: 14px; color: var(--office-muted); }
+.form-grid :is(input, select, textarea) {
+    width: 100%;
+    min-height: 36px;
+    padding: 5px 8px;
+    border: 1px solid var(--el-border-color, var(--office-line));
+    border-radius: var(--office-control-radius);
+    background: var(--office-surface);
+    color: var(--office-ink);
+    font: inherit;
+}
+.form-grid :is(input, select, textarea):focus-visible {
+    outline: 2px solid var(--office-accent);
+    outline-offset: 1px;
+}
+.form-grid textarea { resize: vertical; }
+.form-help { margin: 0; color: var(--office-muted); font-size: 13px; line-height: 1.6; }
+.form-grid .form-help { grid-column: 1 / -1; }
+
+.workspace-dialog {
+    width: min(calc(100% - 32px), 680px);
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--office-line);
+    border-radius: var(--office-card-radius);
+    box-shadow: var(--el-box-shadow, 0 18px 65px #111b3030);
+    background: var(--office-surface);
+    color: var(--office-ink);
+}
+.workspace-dialog::backdrop { background: var(--el-overlay-color-lighter, #171e3666); }
+.dialog-content { display: grid; gap: 16px; padding: 22px; }
+.dialog-content h2 { margin: 0; font-size: 20px; overflow-wrap: anywhere; }
+.dialog-content h3 { margin: 0; font-size: 16px; }
+.dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+@media (max-width: 700px) {
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+}

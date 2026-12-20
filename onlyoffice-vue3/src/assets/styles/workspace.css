@@ -1,0 +1,76 @@
+/* 工作台业务页面共用的间距、列表与文档服务状态。@author WangYunL */
+.workspace-content { container: workspace-page / inline-size; width: 100%; min-width: 0; margin: 0; }
+.workspace-message { margin-bottom: var(--office-gap); }
+.workspace-icon { display: inline-block; flex: none; width: 1em; height: 1em; vertical-align: -.125em; }
+/* 页面随内容区宽度换行，菜单收起或展开时仍可完整显示。@author WangYunL */
+.workspace-page-header, .workspace-page-header__title, .workspace-actions, .workspace-list-bar, .workspace-list-heading {
+    display: flex; align-items: center; min-width: 0;
+}
+.workspace-page-header {
+    justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; margin-bottom: var(--office-gap);
+}
+.workspace-page-header__title { gap: 11px; }
+.workspace-page-header__title h1 {
+    margin: 0; color: var(--office-ink); font-size: 24px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere;
+}
+.workspace-page-header__title p { margin: 4px 0 0; color: var(--office-muted); font-size: 13px; line-height: 1.5; }
+.workspace-page-header__icon {
+    display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center;
+    border-radius: var(--office-card-radius); background: var(--office-accent-soft); color: var(--office-accent);
+}
+.workspace-page-header__icon .workspace-icon { width: 22px; height: 22px; }
+.workspace-page-header__actions { justify-content: flex-end; margin-inline-start: auto; max-width: 100%; }
+.workspace-actions { flex-wrap: wrap; gap: 7px 9px; }
+.workspace-actions .el-button { margin: 0; }
+.workspace-action.el-button > span, a.workspace-action, .workspace-page-header__actions .el-button > span {
+    display: inline-flex; align-items: center; gap: 6px;
+}
+.workspace-actions .workspace-icon, .workspace-action .workspace-icon { width: 15px; height: 15px; }
+.el-dropdown-menu__item > .workspace-icon { flex: none; width: 16px; height: 16px; margin-inline-end: 8px; }
+
+.workspace-panel {
+    min-width: 0; padding: clamp(12px, 2cqi, 18px);
+    border: 1px solid var(--office-line); border-radius: var(--office-card-radius); background: var(--office-surface);
+}
+.workspace-list-bar { justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; }
+.workspace-list-heading { align-items: baseline; flex-wrap: wrap; gap: 5px 9px; }
+.workspace-list-heading h2 { margin: 0; color: var(--office-ink); font-size: 16px; font-weight: 650; line-height: 1.35; }
+.workspace-list-count { color: var(--office-muted); font-size: 13px; white-space: nowrap; }
+
+@container workspace-page (max-width: 480px) {
+    .workspace-page-header__title h1 { font-size: 21px; }
+    .workspace-page-header__icon { flex-basis: 35px; width: 35px; height: 35px; }
+    .workspace-page-header__icon .workspace-icon { width: 19px; height: 19px; }
+    .workspace-page-header__actions { justify-content: flex-start; }
+}
+
+.service-status {
+    display: inline-flex;
+    gap: 7px;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: var(--office-table-head);
+    color: var(--office-muted);
+    font-size: 12px;
+    line-height: 1.45;
+    white-space: nowrap;
+}
+.service-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.service-status[data-state="available"] { color: var(--office-success); background: var(--el-color-success-light-9, var(--office-table-head)); }
+.service-status[data-state="unavailable"] { color: var(--office-error); background: var(--el-color-danger-light-9, var(--office-table-head)); }
+
+.list-message { display: grid; place-items: center; min-height: 128px; margin: 0; padding: 24px; text-align: center; color: var(--office-muted); }
+.document-actions-note { color: var(--office-muted); font-size: 13px; }
+.revision-list, .template-list { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.revision-list li, .template-list li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 10px;
+    border: 1px solid var(--office-line);
+    border-radius: var(--office-control-radius);
+    font-size: 13px;
+}
+.signature-name { display: block; }

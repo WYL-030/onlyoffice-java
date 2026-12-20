@@ -1,0 +1,34 @@
+# 根目录构建上下文仅传输运行所需的后端和 Vue 3 文件。@author WangYunL
+**
+!spring-boot-onlyoffice/
+!spring-boot-onlyoffice/pom.xml
+!spring-boot-onlyoffice/src/
+!spring-boot-onlyoffice/src/main/
+!spring-boot-onlyoffice/src/main/java/
+!spring-boot-onlyoffice/src/main/java/**
+!spring-boot-onlyoffice/src/main/resources/
+!spring-boot-onlyoffice/src/main/resources/**
+!onlyoffice-vue3/
+!onlyoffice-vue3/index.html
+!onlyoffice-vue3/package.json
+!onlyoffice-vue3/pnpm-lock.yaml
+!onlyoffice-vue3/pnpm-workspace.yaml
+!onlyoffice-vue3/vite.config.*
+!onlyoffice-vue3/tsconfig*.json
+!onlyoffice-vue3/env.d.ts
+!onlyoffice-vue3/src/
+!onlyoffice-vue3/src/**
+!onlyoffice-vue3/public/
+!onlyoffice-vue3/public/**
+**/.env
+**/.env.*
+# 仅带入前端公开的生产构建参数。@author WangYunL
+!onlyoffice-vue3/.env.production
+**/.git
+**/.git/**
+**/node_modules
+**/node_modules/**
+
+!onlyoffice-vue3/share.html
+!onlyoffice-vue3/scripts/
+!onlyoffice-vue3/scripts/ocr-assets.ts

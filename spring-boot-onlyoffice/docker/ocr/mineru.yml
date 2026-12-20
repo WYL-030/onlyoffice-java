@@ -1,0 +1,6 @@
+# Basic 档固定使用随镜像发布的 ONNX 权重。@author WangYunL
+model:
+  source: local
+  base_dir: /opt/mineru/models
+  small_backend: onnx
+  onnx_device: cpu

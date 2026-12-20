@@ -1,0 +1,44 @@
+[
+    {
+        "name": "NotoSansCJKsc-Regular.otf",
+        "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf",
+        "sha256": "2C76254F6FC379FDDFCE0A7E84FB5385BB135D3E399294F6EEB6680D0365B74B"
+    },
+    {
+        "name": "NotoSansCJKsc-Bold.otf",
+        "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/refs/tags/Sans2.004/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Bold.otf",
+        "sha256": "B5F0D1A190A7F9B43C310A8850630AF12553DF32C4C050543F9059732D9B4C0A"
+    },
+    {
+        "name": "NotoSerifCJKsc-Regular.otf",
+        "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.002/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Regular.otf",
+        "sha256": "3188C275C0C7C0D8D4F5FBB8816D82CA369E1F54FC552513581C00226E95979D"
+    },
+    {
+        "name": "NotoSerifCJKsc-Bold.otf",
+        "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/refs/tags/Serif2.002/Serif/OTF/SimplifiedChinese/NotoSerifCJKsc-Bold.otf",
+        "sha256": "0D13D498D27BE7ADBCC5F9D48BCB38C797BDD07D9C8B1FC75F4B214C80984109"
+    },
+    {
+        "name": "NotoSansCJK-OFL.txt",
+        "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/LICENSE",
+        "sha256": "6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2"
+    },
+    {
+        "name": "NotoSerifCJK-OFL.txt",
+        "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Serif2.002/Serif/LICENSE",
+        "sha256": "6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2"
+    },
+    {
+        "name": "NotoSansSC-VF.ttf",
+        "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf",
+        "sha256": "D68BAFCB48A2707749396AA12BBBD833CB70401F3A9A689FD2902C7E0D295964",
+        "applicationOnly": true
+    },
+    {
+        "name": "NotoSansCJK-OFL.txt",
+        "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/Sans2.004/LICENSE",
+        "sha256": "6A73F9541C2DE74158C0E7CF6B0A58EF774F5A780BF191F2D7EC9CC53EFE2BF2",
+        "applicationOnly": true
+    }
+]

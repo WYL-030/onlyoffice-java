@@ -1,0 +1,19 @@
+{
+  "name": "Word 比较定位",
+  "guid": "asc.{FC7CD938-6D8A-4F93-A308-ADC9FD1EE8CE}",
+  "version": "1.4.2",
+  "variations": [{
+    "description": "在标记稿内定位对应的段落和单元格",
+    "url": "index.html?v=1.4.2",
+    "icons": [],
+    "EditorsSupport": ["word"],
+    "isViewer": true,
+    "isVisual": false,
+    "isSystem": true,
+    "type": "system",
+    "isModal": false,
+    "initDataType": "none",
+    "initData": "",
+    "buttons": []
+  }]
+}

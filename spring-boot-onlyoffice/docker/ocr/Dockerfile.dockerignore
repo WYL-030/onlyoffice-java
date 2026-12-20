@@ -1,0 +1,8 @@
+# OCR 构建只读取部署配置和本 Dockerfile。@author WangYunL
+**
+!docker/
+!docker/ocr/
+!docker/ocr/Dockerfile
+!docker/ocr/mineru.yml
+!scripts/
+!scripts/paddleocr-offline.yml

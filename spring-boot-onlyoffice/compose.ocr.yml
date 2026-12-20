@@ -1,0 +1,71 @@
+# 三个 OCR 服务独立于工作台和 Document Server 启动，端口仅发布到宿主机回环。@author WangYunL
+name: onlyoffice-ocr
+services:
+  paddleocr:
+    image: onlyoffice-workspace/paddleocr:3.8.0-cpu
+    build:
+      context: .
+      dockerfile: docker/ocr/Dockerfile
+      target: paddleocr
+    ports:
+      - "127.0.0.1:${ONLYOFFICE_PADDLE_OCR_PORT:-8082}:8082"
+    healthcheck:
+      test: ['CMD', 'python', '-c', 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8082/health", timeout=3).read()']
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 8
+    restart: unless-stopped
+
+  mineru:
+    image: onlyoffice-workspace/mineru:4.4.0-basic
+    build:
+      context: .
+      dockerfile: docker/ocr/Dockerfile
+      target: mineru
+      args:
+        MINERU_DOWNLOAD_SOURCE: ${ONLYOFFICE_MINERU_DOWNLOAD_SOURCE:-modelscope}
+    ports:
+      - "127.0.0.1:${ONLYOFFICE_MINERU_OCR_PORT:-8000}:8000"
+    volumes:
+      - mineru-tasks:/var/lib/mineru/tasks
+    healthcheck:
+      test: ['CMD', 'python', '-c', 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/v1/health", timeout=3).read()']
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 8
+    restart: unless-stopped
+
+  ollama:
+    image: onlyoffice-workspace/ollama:0.35.0
+    build:
+      context: .
+      dockerfile: docker/ocr/Dockerfile
+      target: ollama
+    environment:
+      OLLAMA_HOST: 0.0.0.0:11434
+      OLLAMA_MODELS: /models
+      OLLAMA_NO_CLOUD: '1'
+      OLLAMA_NOPRUNE: '1'
+      OLLAMA_KEEP_ALIVE: '45s'
+      OLLAMA_NUM_PARALLEL: '1'
+    ports:
+      - "127.0.0.1:${ONLYOFFICE_OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - type: bind
+        source: ${ONLYOFFICE_OLLAMA_MODEL_DIR:-./data/ocr/ollama/models}
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ['CMD', 'ollama', 'list']
+      interval: 15s
+      timeout: 5s
+      start_period: 30s
+      retries: 8
+    restart: unless-stopped
+
+volumes:
+  mineru-tasks:

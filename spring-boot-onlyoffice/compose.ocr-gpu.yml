@@ -1,0 +1,4 @@
+# Docker 主机支持 NVIDIA GPU 时，可用此覆盖配置为小米 OCR 分配显卡。@author WangYunL
+services:
+  ollama:
+    gpus: all

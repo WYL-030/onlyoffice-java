@@ -1,0 +1,19 @@
+{
+  "name": "Excel 差异定位",
+  "guid": "asc.{D7F6DBB5-50F5-48D6-A4E1-1AFF65DA789D}",
+  "version": "1.0.1",
+  "variations": [{
+    "description": "在只读工作簿中定位工作表和单元格",
+    "url": "index.html?v=1.0.0",
+    "icons": [],
+    "EditorsSupport": ["cell"],
+    "isViewer": true,
+    "isVisual": false,
+    "isSystem": true,
+    "type": "system",
+    "isModal": false,
+    "initDataType": "none",
+    "initData": "",
+    "buttons": []
+  }]
+}

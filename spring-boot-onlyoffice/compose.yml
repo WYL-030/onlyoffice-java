@@ -1,0 +1,80 @@
+# 两个服务通过 Compose 内部网络传输文档，宿主机端口默认仅本机可访问。author(WangYunL)
+services:
+  documentserver:
+    image: onlyoffice/documentserver:${ONLYOFFICE_DOCS_TAG:-9.4.0.1}
+    environment:
+      JWT_ENABLED: 'true'
+      JWT_SECRET: ${ONLYOFFICE_JWT_SECRET:?Set ONLYOFFICE_JWT_SECRET in .env}
+      JWT_HEADER: ${ONLYOFFICE_JWT_HEADER:-Authorization}
+      ALLOW_PRIVATE_IP_ADDRESS: 'true'
+      GENERATE_FONTS: 'true'
+    ports:
+      - '127.0.0.1:${ONLYOFFICE_DOCS_PORT:-8088}:80'
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -fsS http://localhost/healthcheck | grep -qx true']
+      start_period: 120s
+      interval: 15s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - documentserver-data:/var/www/onlyoffice/Data
+      - documentserver-cache:/var/lib/onlyoffice/documentserver/App_Data/cache/files
+      # 由字体安装脚本提供开源字体，重建文档容器后继续使用。@author WangYunL
+      - ./data/document-fonts:/usr/share/fonts/truetype/custom/office-workspace-cjk:ro
+      # 导航插件与文档画布同源，读取可见内容不会改变用户的浏览位置。@author WangYunL
+      - ./src/main/resources/public/api/comparison-navigation:/var/www/onlyoffice/documentserver/sdkjs-plugins/office-compare-navigation:ro
+    restart: unless-stopped
+  app:
+    # 两个模块同为构建输入，Dockerfile 保留在后端目录。@author WangYunL
+    build:
+      context: ..
+      dockerfile: spring-boot-onlyoffice/Dockerfile
+    depends_on:
+      documentserver:
+        condition: service_healthy
+    environment:
+      ONLYOFFICE_APP_USERNAME: ${ONLYOFFICE_APP_USERNAME:-onlyoffice}
+      # 容器网络中的浏览器连接经网桥转发，使用具名身份访问。author(WangYunL)
+      ONLYOFFICE_ACCESS_MODE: ${ONLYOFFICE_ACCESS_MODE:-basic}
+      SPRING_SECURITY_USER_PASSWORD: ${ONLYOFFICE_APP_PASSWORD:?Set ONLYOFFICE_APP_PASSWORD in .env}
+      ONLYOFFICE_DOCUMENT_SERVER_URL: ${ONLYOFFICE_DOCUMENT_SERVER_URL:-http://localhost:${ONLYOFFICE_DOCS_PORT:-8088}}
+      ONLYOFFICE_DOCUMENT_SERVER_INTERNAL_URL: http://documentserver
+      ONLYOFFICE_CALLBACK_BASE_URL: http://app:8095
+      ONLYOFFICE_JWT_SECRET: ${ONLYOFFICE_JWT_SECRET:?Set ONLYOFFICE_JWT_SECRET in .env}
+      ONLYOFFICE_JWT_HEADER: ${ONLYOFFICE_JWT_HEADER:-Authorization}
+      ONLYOFFICE_STORAGE_DIRECTORY: /app/data
+      # 默认 H2 随 app-data 持久化，外部数据库可通过环境变量切换。@author WangYunL
+      ONLYOFFICE_WORKSPACE_DB_URL: ${ONLYOFFICE_WORKSPACE_DB_URL:-jdbc:h2:file:/app/data/workspace-activity}
+      ONLYOFFICE_WORKSPACE_DB_USER: ${ONLYOFFICE_WORKSPACE_DB_USER:-sa}
+      ONLYOFFICE_WORKSPACE_DB_PASSWORD: ${ONLYOFFICE_WORKSPACE_DB_PASSWORD:-}
+      ONLYOFFICE_WRITER_NAME: ${ONLYOFFICE_WRITER_NAME:-writer}
+      ONLYOFFICE_WRITER_PASSWORD: ${ONLYOFFICE_WRITER_PASSWORD:-}
+      ONLYOFFICE_REVIEWER_NAME: ${ONLYOFFICE_REVIEWER_NAME:-reviewer}
+      ONLYOFFICE_REVIEWER_PASSWORD: ${ONLYOFFICE_REVIEWER_PASSWORD:-}
+      ONLYOFFICE_EXTERNAL_URL_ALLOW_HOSTS: ${ONLYOFFICE_EXTERNAL_URL_ALLOW_HOSTS:-}
+      # 系统设置可选的额外 OCR 服务源，只有部署侧可以维护。@author WangYunL
+      ONLYOFFICE_OCR_ALLOWED_ORIGINS: ${ONLYOFFICE_OCR_ALLOWED_ORIGINS:-}
+      # 容器从后端访问宿主机或同网段的 Ollama。@author WangYunL
+      ONLYOFFICE_XIAOMI_OCR_URL: ${ONLYOFFICE_XIAOMI_OCR_URL:-http://host.docker.internal:11434}
+      ONLYOFFICE_XIAOMI_OCR_MODEL: ${ONLYOFFICE_XIAOMI_OCR_MODEL:-longwayxu/xiaomi-ocr-0:bf16}
+      ONLYOFFICE_XIAOMI_OCR_TIMEOUT_SECONDS: ${ONLYOFFICE_XIAOMI_OCR_TIMEOUT_SECONDS:-120}
+      # 后端容器连接宿主机或同一内网的 MinerU Tasks 服务。@author WangYunL
+      ONLYOFFICE_MINERU_OCR_URL: ${ONLYOFFICE_MINERU_OCR_URL:-http://host.docker.internal:8000}
+      ONLYOFFICE_MINERU_OCR_API_KEY: ${ONLYOFFICE_MINERU_OCR_API_KEY:-}
+      ONLYOFFICE_MINERU_OCR_TIMEOUT_SECONDS: ${ONLYOFFICE_MINERU_OCR_TIMEOUT_SECONDS:-120}
+      # 工作台后端访问 PaddleOCR 的服务地址及单页调用超时。@author WangYunL
+      ONLYOFFICE_PADDLE_OCR_URL: ${ONLYOFFICE_PADDLE_OCR_URL:-http://host.docker.internal:8082}
+      ONLYOFFICE_PADDLE_OCR_TIMEOUT_SECONDS: ${ONLYOFFICE_PADDLE_OCR_TIMEOUT_SECONDS:-60}
+      ONLYOFFICE_PDF_TOC_FONT: ${ONLYOFFICE_PDF_TOC_FONT:-}
+    init: true
+    ports:
+      - '127.0.0.1:${ONLYOFFICE_HOST_PORT:-8095}:8095'
+    volumes:
+      - app-data:/app/data
+      # PDF 打印目录使用工作台本地的 TrueType 字体。@author WangYunL
+      - ./data/pdf-fonts:/app/pdf-fonts:ro
+    restart: unless-stopped
+volumes:
+  app-data:
+  documentserver-data:
+  documentserver-cache:

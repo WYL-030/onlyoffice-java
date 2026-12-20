@@ -1,0 +1,31 @@
+# 在离线包的 paddle 目录启动服务，模型路径按该目录解析。@author WangYunL
+pipeline_name: OCR
+text_type: general
+# 使用 Paddle 静态推理模式，绕过 PaddlePaddle 3.3.0 的 oneDNN 算子兼容问题。@author WangYunL
+engine: paddle_static
+engine_config:
+  run_mode: paddle
+  cpu_threads: 4
+use_doc_preprocessor: false
+use_textline_orientation: false
+
+SubModules:
+  TextDetection:
+    module_name: text_detection
+    model_name: PP-OCRv6_small_det
+    model_dir: ./models/PP-OCRv6_small_det_infer
+    limit_side_len: 736
+    limit_type: min
+    max_side_limit: 2048
+    thresh: 0.3
+    box_thresh: 0.6
+    unclip_ratio: 1.5
+  TextRecognition:
+    module_name: text_recognition
+    model_name: PP-OCRv6_small_rec
+    model_dir: ./models/PP-OCRv6_small_rec_infer
+    batch_size: 6
+    score_thresh: 0.0
+
+Serving:
+  visualize: false

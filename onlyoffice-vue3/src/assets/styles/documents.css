@@ -1,0 +1,190 @@
+/* 文件库、筛选和文档工具弹窗。@author WangYunL */
+.document-command > span { display: inline-flex; align-items: center; gap: 6px; }
+.document-command svg { width: 15px; height: 15px; }
+/* 将常用的比较和上传放在工具菜单旁，菜单继续提供原有入口。@author WangYunL */
+.document-workspace__tools.el-button { color: var(--office-muted); }
+.document-workspace__compare.el-button { color: var(--office-accent); border-color: var(--office-accent); }
+.document-workspace__compare.el-button:hover,
+.document-workspace__compare.el-button:focus-visible { background: var(--office-accent-soft); }
+
+.document-type-filters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: var(--office-gap); }
+.document-type-tile {
+    --office-stats-ink: var(--office-file-ink, var(--office-accent));
+    --office-stats-surface: color-mix(in srgb, var(--office-stats-ink) 5%, var(--office-surface));
+    --office-stats-icon: color-mix(in srgb, var(--office-stats-ink) 13%, var(--office-surface));
+    --office-stats-line: color-mix(in srgb, var(--office-stats-ink) 16%, var(--office-line));
+}
+/* 文件类型色在深色模式提高亮度，背景随 Art 盒子颜色混合。@author WangYunL */
+:is(.document-type-tile, .document-library__file-icon)[data-format="word"] { --office-file-ink: #3a62d3; }
+:is(.document-type-tile, .document-library__file-icon)[data-format="sheet"] { --office-file-ink: #26744c; }
+:is(.document-type-tile, .document-library__file-icon)[data-format="slides"] { --office-file-ink: #a44c19; }
+:is(.document-type-tile, .document-library__file-icon)[data-format="pdf"] { --office-file-ink: #ab4050; }
+:is(.document-type-tile, .document-library__file-icon)[data-format="image"] { --office-file-ink: #6549a2; }
+.dark :is(.document-type-tile, .document-library__file-icon)[data-format="word"] { --office-file-ink: #9ab1ff; }
+.dark :is(.document-type-tile, .document-library__file-icon)[data-format="sheet"] { --office-file-ink: #82cea5; }
+.dark :is(.document-type-tile, .document-library__file-icon)[data-format="slides"] { --office-file-ink: #efb484; }
+.dark :is(.document-type-tile, .document-library__file-icon)[data-format="pdf"] { --office-file-ink: #f09eaa; }
+.dark :is(.document-type-tile, .document-library__file-icon)[data-format="image"] { --office-file-ink: #c7afff; }
+
+.document-library { overflow: hidden; border: 1px solid var(--office-line); border-radius: var(--office-card-radius); background: var(--office-surface); }
+.document-library__bar { min-height: 60px; padding: 10px 16px; }
+.document-library__filters { max-width: 100%; }
+/* 大小范围可含两端精确字节数，窄屏下让条件随按钮换行。@author WangYunL 2026-12-19 */
+.document-library__filters .document-library__size-filter { max-width: 100%; min-height: 32px; height: auto; }
+.document-library__size-filter > span { display: inline; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+.document-library__size-filter[aria-pressed="true"] {
+    color: var(--office-accent); border-color: var(--office-accent); background: var(--office-accent-soft);
+}
+/* 个人视图独立于类型和名称筛选，收藏状态通过按钮文本及可访问属性表达。@author WangYunL */
+.document-library__views { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; padding: 0 16px 10px; }
+.document-library__views > button, .document-favorite { border: 1px solid var(--office-line); border-radius: 6px; background: var(--office-surface); color: var(--office-muted); padding: 5px 9px; cursor: pointer; }
+.document-library__views > button[aria-pressed=true] { background: var(--office-accent-soft); color: var(--office-accent); border-color: var(--office-accent); }
+.document-favorite { min-width: 28px; line-height: 1; padding: 4px; font-size: 18px; }
+.document-favorite[aria-pressed=true] { color: var(--office-accent); }
+.document-activity-error { color: var(--office-error); font-size: 13px; }
+/* 个人标签在文件列表和维护弹窗共用颜色，名称按可用宽度换行。@author WangYunL */
+.document-library__tag-filter, .document-library__file-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; }
+.document-library__tag-filter { margin-inline-start: auto; }
+.document-library__file-tags { margin-top: 4px; }
+.document-library__file-tags .el-button { margin: 0; height: auto; min-height: 22px; font-size: 12px; }
+.document-tag {
+    display: inline-block; max-width: 100%; min-width: 0; overflow-wrap: anywhere; white-space: normal;
+    padding: 2px 7px; border: 1px solid color-mix(in srgb, var(--tag-color, var(--office-accent)) 28%, var(--office-line));
+    border-radius: 6px; background: color-mix(in srgb, var(--tag-color, var(--office-accent)) 9%, var(--office-surface));
+    color: var(--tag-color, var(--office-accent)); font-size: 12px; line-height: 1.4; text-align: left;
+}
+button.document-tag { cursor: pointer; }
+button.document-tag[aria-pressed=true], button.document-tag:hover { border-color: var(--tag-color, var(--office-accent)); }
+.document-tag[data-color="blue"] { --tag-color: #315ed2; }
+.document-tag[data-color="green"] { --tag-color: #206d49; }
+.document-tag[data-color="orange"] { --tag-color: #9c4e12; }
+.document-tag[data-color="purple"] { --tag-color: #6c46ac; }
+.document-tag[data-color="rose"] { --tag-color: #a63b62; }
+.document-tag[data-color="slate"] { --tag-color: #52647b; }
+.dark .document-tag[data-color="blue"] { --tag-color: #a1b6ff; }
+.dark .document-tag[data-color="green"] { --tag-color: #87d2ac; }
+.dark .document-tag[data-color="orange"] { --tag-color: #efb686; }
+.dark .document-tag[data-color="purple"] { --tag-color: #c6aff5; }
+.dark .document-tag[data-color="rose"] { --tag-color: #f6a7c5; }
+.dark .document-tag[data-color="slate"] { --tag-color: #adbcd1; }
+.document-library__batch { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 10px; padding: 0 16px 10px; color: var(--office-muted); font-size: 13px; }
+.document-library__batch .el-button { margin: 0; }
+.document-library__archive-checksum { display: inline-flex; align-items: center; gap: 5px; }
+.document-library__grid .document-library__selection { padding-inline: 12px 0; width: 29px; }
+.document-library__selection input { width: 16px; height: 16px; accent-color: var(--office-accent); }
+.document-library__filters .document-search { width: 206px; }
+.document-search svg { width: 16px; height: 16px; color: var(--office-muted); }
+/* 排序与搜索组成同一筛选区，小屏换行后仍能操作。@author WangYunL */
+.document-sort { display: flex; align-items: center; gap: 6px; color: var(--office-muted); font-size: 13px; white-space: nowrap; }
+.document-sort select { min-height: 32px; max-width: 160px; padding: 5px 8px; border: 1px solid var(--office-line); border-radius: var(--office-control-radius); background: var(--office-surface); color: var(--office-ink); font: inherit; cursor: pointer; }
+.document-sort select:focus-visible { outline: 2px solid var(--office-accent); outline-offset: 2px; }
+.document-library__table-wrap { overflow: auto; }
+.document-library__grid { width: 100%; border-spacing: 0; border-collapse: collapse; text-align: left; }
+.document-library__grid th { padding: 11px 20px; border-block: 1px solid var(--office-line); background: var(--office-table-head); color: var(--office-muted); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.document-library__grid td { height: 62px; padding: 10px 20px; border-bottom: 1px solid var(--office-line); }
+.document-library__grid tbody tr:last-child td { border-bottom: 0; }
+.document-library__grid tbody tr:hover td, .document-library__grid tbody tr:focus-within td { background: var(--office-hover); }
+/* 文件定位突出目标行，选中状态和原有操作按钮继续独立使用。@author WangYunL */
+.document-library__grid tbody tr.document-library__located-row td { background: var(--office-accent-soft); }
+.document-library__grid tbody tr.document-library__located-row td:first-child { box-shadow: inset 3px 0 var(--office-accent); }
+/* 单份及批量复制的目录下拉共同覆盖主题的固定行高。@author WangYunL */
+.el-select__popper.document-copy-folder-options .el-select-dropdown__list .el-select-dropdown__item {
+    height: auto !important;
+    min-height: 34px;
+    padding-block: 7px;
+    line-height: 1.5 !important;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+}
+.document-library__name { width: 100%; }
+.document-library__file { display: flex; align-items: center; min-width: 0; gap: 11px; }
+.document-library__file-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 39px;
+    border-radius: var(--office-control-radius);
+    background: color-mix(in srgb, var(--office-file-ink, var(--office-muted)) 12%, var(--office-surface));
+    color: var(--office-file-ink, var(--office-muted));
+}
+.document-library__file-icon svg { width: 19px; height: 19px; }
+.document-library__file-copy { min-width: 0; }
+.document-library__file-copy .document-name { display: block; color: var(--office-ink); overflow-wrap: anywhere; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.document-library__format { display: block; margin-top: 3px; color: var(--office-muted); font-size: 12px; line-height: 1.4; }
+/* 文件行标明可读但已经锁定编辑的状态。@author WangYunL */
+.document-edit-lock-label { display: inline-block; margin-top: 4px; padding: 2px 6px; border-radius: 4px;
+    background: var(--el-color-warning-light-9); color: var(--el-color-warning-dark-2); font-size: 12px; }
+.document-library__mobile-meta { display: none; }
+.document-library__metadata { color: var(--office-muted); white-space: nowrap; }
+.document-library__grid .document-library__operation { text-align: right; }
+.document-library__actions { display: flex; justify-content: flex-end; align-items: center; gap: 13px; white-space: nowrap; }
+.document-library__actions .el-button { margin: 0; color: var(--office-muted); }
+.document-library__actions .el-button--primary { color: var(--office-accent); }
+.document-library__actions .el-button:hover, .document-library__link:hover, .document-dialog__link:hover { color: var(--office-accent-hover); }
+.document-library__link, .document-dialog__link { color: var(--office-muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
+.document-dialog__link { color: var(--office-accent); }
+.document-library__link:focus-visible, .document-dialog__link:focus-visible { outline: 2px solid var(--office-accent); outline-offset: 3px; border-radius: 2px; }
+.document-library__empty { display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 214px; padding: 28px; border-top: 1px solid var(--office-line); background: var(--office-table-head); text-align: center; }
+.document-empty__glyph { display: grid; width: 51px; height: 51px; place-items: center; border-radius: var(--office-card-radius); background: var(--office-accent-soft); color: var(--office-accent); }
+.document-empty__glyph svg { width: 25px; height: 25px; }
+.document-empty__heading { margin: 0; color: var(--office-ink); font-weight: 600; font-size: 15px; }
+
+.document-dialog { border-radius: var(--office-card-radius); }
+.document-dialog .el-dialog__title { display: block; overflow-wrap: anywhere; font-weight: 650; }
+.document-dialog .el-dialog__body { color: var(--office-ink); }
+.document-dialog__footer { display: flex; grid-column: 1 / -1; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: 4px; }
+.document-dialog__footer .el-button { margin: 0; }
+.document-dialog__error { margin: 0; color: var(--office-error); font-size: 13px; overflow-wrap: anywhere; }
+.document-dialog__stack, .document-upload-form { display: grid; gap: 15px; }
+.document-dialog__stack > label { display: grid; gap: 7px; }
+.document-dialog__history { display: grid; gap: 8px; min-width: 0; }
+.document-dialog__history h3 { margin: 0; font-size: 15px; }
+.document-dialog__history .revision-list { max-height: 240px; overflow: auto; }
+.document-upload-form { position: relative; }
+.document-upload-form__input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.document-upload-form__drop { display: grid; place-content: center; justify-items: center; gap: 10px; min-height: 144px; padding: 17px; border: 1px dashed var(--office-dashed); border-radius: var(--office-card-radius); background: var(--office-table-head); text-align: center; cursor: pointer; }
+.document-upload-form__drop:hover { border-color: var(--office-accent); background: var(--office-accent-soft); }
+.document-upload-form__input:focus-visible + .document-upload-form__drop { outline: 2px solid var(--office-accent); outline-offset: 2px; }
+.document-upload-form__drop.is-disabled { cursor: default; opacity: .7; }
+.document-upload-form__icon { display: grid; place-items: center; width: 43px; height: 43px; border-radius: var(--office-card-radius); background: var(--office-accent-soft); color: var(--office-accent); }
+.document-upload-form__icon svg { width: 21px; height: 21px; }
+.document-upload-form__name { overflow-wrap: anywhere; color: var(--office-ink); font-size: 14px; font-weight: 600; }
+
+@container workspace-page (max-width: 830px) {
+    .document-library__filters { flex: 1 1 100%; }
+    .document-library__filters .document-search { width: auto; flex: 1 1 176px; min-width: 0; }
+    .document-library__grid td, .document-library__grid th { padding-inline: 14px; }
+}
+
+/* 窄内容区让文档类型卡片单行滚动，给文件列表留出高度。@author WangYunL */
+@container workspace-page (max-width: 700px) {
+    .document-type-filters {
+        grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(120px, 1fr);
+        gap: 7px; padding: 4px; overflow-x: auto; scrollbar-width: thin; margin-bottom: 10px;
+    }
+    .document-type-filters .document-type-tile { min-height: 62px; padding: 7px 8px; gap: 7px; }
+}
+
+@container workspace-page (max-width: 600px) {
+    .document-library__filters .el-button { padding-inline: 9px; }
+    .document-library__bar { padding-inline: 12px; }
+    .document-library__views { padding-inline: 12px; }
+    .document-library__batch { padding-inline: 12px; }
+    .document-library__filters { gap: 7px; }
+    .document-library__grid td, .document-library__grid th { padding-inline: 10px; }
+    .document-library__grid .document-library__metadata { display: none; }
+    .document-library__mobile-meta { display: inline; }
+    .document-library__actions { display: grid; grid-template-columns: repeat(2, minmax(30px, auto)); gap: 6px 8px; }
+    .document-library__actions .el-button, .document-library__link { min-height: 25px; line-height: 25px; }
+    .document-library__file { gap: 7px; }
+    .document-library__file-icon { flex-basis: 29px; width: 29px; height: 33px; }
+    /* 手机列表给长文件名保留三行，更多操作弹窗继续提供完整名称。@author WangYunL */
+    .document-library__file-copy .document-name {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+    }
+}

@@ -1,0 +1,114 @@
+/* 报告复核与打印共用的页面、表格及业务弹窗。@author WangYunL */
+.report-toolbar__actions .el-button > span { display: inline-flex; align-items: center; gap: 6px; }
+.report-toolbar__actions .el-button svg { width: 15px; height: 15px; }
+
+.report-card, .report-utility { overflow: hidden; border: 1px solid var(--office-line); border-radius: var(--office-card-radius); background: var(--office-surface); }
+.report-card__toolbar { min-height: 60px; padding: 10px 16px; }
+.report-toolbar__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.report-toolbar__actions .el-button, .report-row-actions .el-button, .report-dialog .revision-list .el-button { margin: 0; }
+.report-filter { display: flex; align-items: center; gap: 8px; color: var(--office-muted); font-size: 13px; white-space: nowrap; }
+.report-filter select {
+    min-width: 104px;
+    height: 32px;
+    padding: 0 7px;
+    border: 1px solid var(--el-border-color, var(--office-line));
+    border-radius: var(--office-control-radius);
+    background: var(--office-surface);
+    color: var(--office-ink);
+    font: inherit;
+}
+.report-filter select:focus-visible { outline: 2px solid var(--office-accent); outline-offset: 1px; }
+.report-card__notice { padding: 0 20px 14px; }
+.report-card__empty {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 12px;
+    min-height: 205px;
+    padding: 24px;
+    border-top: 1px solid var(--office-line);
+    background: var(--office-table-head);
+    color: var(--office-muted);
+    font-size: 14px;
+    text-align: center;
+}
+.report-card__empty .workspace-icon { width: 43px; height: 43px; padding: 9px; border-radius: var(--office-card-radius); background: var(--office-accent-soft); color: var(--office-accent); }
+
+.report-table-scroll { overflow-x: auto; }
+.report-table-scroll:focus-visible { outline: 2px solid var(--office-accent); outline-offset: -2px; }
+.report-table { width: 100%; min-width: 715px; border-collapse: collapse; text-align: left; }
+.report-table--print { min-width: 545px; }
+.report-table th, .report-table td { padding: 10px 17px; border-top: 1px solid var(--office-line); }
+.report-table th { color: var(--office-muted); background: var(--office-table-head); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.report-table td { height: 58px; color: var(--office-ink); font-size: 14px; }
+.report-table tbody tr:hover, .report-table tbody tr:focus-within { background: var(--office-hover); }
+.report-table .report-select-cell { width: 50px; padding-inline: 12px; text-align: center; }
+.report-select-cell input { display: inline-block; width: 15px; height: 15px; margin: 0; accent-color: var(--office-accent); vertical-align: middle; cursor: pointer; }
+.report-select-cell input:disabled { cursor: default; }
+.report-name-cell { width: 100%; min-width: 175px; }
+.report-record-name { display: block; overflow-wrap: anywhere; font-weight: 650; line-height: 1.45; }
+.report-record-detail { display: block; margin-top: 3px; color: var(--office-muted); font-size: 12px; line-height: 1.4; }
+.report-table .report-record-date, .report-table .report-signature-cell { color: var(--office-muted); font-size: 13px; white-space: nowrap; }
+.report-table .report-action-cell { min-width: 150px; text-align: right; }
+.report-table--print .report-action-cell { min-width: 102px; }
+.report-row-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; white-space: nowrap; }
+.report-row-actions .el-dropdown .el-button > span { display: inline-flex; gap: 2px; align-items: center; }
+.report-row-actions .el-dropdown .workspace-icon { width: 13px; height: 13px; }
+.report-mobile-meta { display: none; }
+.report-inline-link { color: var(--office-accent); font-size: 14px; text-decoration: none; white-space: nowrap; }
+.report-inline-link:hover { color: var(--office-accent-hover); text-decoration: underline; }
+.report-inline-link:focus-visible { outline: 2px solid var(--office-accent); outline-offset: 2px; }
+
+.report-utilities { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: start; gap: var(--office-gap); margin-top: var(--office-gap); }
+.report-utility__summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 53px;
+    padding: 10px 16px;
+    color: var(--office-ink);
+    font-size: 14px;
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+}
+.report-utility__summary::-webkit-details-marker { display: none; }
+.report-utility__summary:hover { background: var(--office-hover); }
+.report-utility__summary:focus-visible { outline: 2px solid var(--office-accent); outline-offset: -2px; }
+.report-utility__summary .workspace-icon { width: 17px; height: 17px; color: var(--office-muted); }
+.report-utility__summary::after { width: 7px; height: 7px; margin-left: auto; border-right: 1.5px solid var(--office-muted); border-bottom: 1.5px solid var(--office-muted); content: ''; transform: rotate(45deg); }
+.report-utility[open] .report-utility__summary { border-bottom: 1px solid var(--office-line); }
+.report-utility[open] .report-utility__summary::after { transform: rotate(225deg); }
+.report-utility__form { padding: 16px; }
+.report-utility__submit.el-button { justify-self: start; }
+.report-template-list { margin: 0 16px 16px; }
+.report-template-list li { justify-content: space-between; color: var(--office-muted); }
+.report-template-list strong { min-width: 0; overflow-wrap: anywhere; color: var(--office-ink); }
+
+.report-dialog .dialog-header { padding-bottom: 12px; border-bottom: 1px solid var(--office-line); }
+.report-dialog .dialog-header h2 { color: var(--office-ink); font-size: 18px; font-weight: 650; }
+.report-dialog__subject { color: var(--office-ink); font-size: 15px; font-weight: 600; overflow-wrap: anywhere; }
+.report-dialog__footer { display: flex; justify-content: flex-end; padding-top: 12px; border-top: 1px solid var(--office-line); }
+.report-print-current { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--office-line); border-radius: var(--office-control-radius); background: var(--office-table-head); }
+.report-print-current__title { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; }
+.report-print-current__title h3 { min-width: 0; overflow-wrap: anywhere; }
+.report-print-queue li { justify-content: space-between; }
+.report-print-queue li strong { min-width: 0; overflow-wrap: anywhere; }
+
+/* 根据报告列表可用宽度切换为紧凑视图，业务状态移到名称下方。@author WangYunL */
+@container workspace-page (max-width: 720px) {
+    .report-card__toolbar { padding-inline: 14px; }
+    .report-card__notice { padding-inline: 14px; }
+    .report-table, .report-table--print { min-width: 0; }
+    .report-table th, .report-table td { padding-inline: 10px; }
+    .report-table .report-select-cell { width: 34px; padding-inline: 8px; }
+    .report-table .report-action-cell { min-width: 0; }
+    .report-desktop-column { display: none; }
+    .report-name-cell { min-width: 0; }
+    .report-row-actions { flex-wrap: wrap; gap: 5px 7px; }
+    .report-row-actions .el-button { font-size: 13px; }
+    .report-mobile-meta { display: grid; gap: 3px; justify-items: start; margin-top: 5px; color: var(--office-muted); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+    .report-dialog .dialog-content { padding: 16px; }
+    .report-dialog .dialog-header h2 { min-width: 0; }
+    .report-dialog .report-toolbar__actions { gap: 6px; }
+}
