@@ -1,11 +1,12 @@
 package com.onlyoffice.conversion;
 
-import com.onlyoffice.document.DocumentFormat;
-import com.onlyoffice.document.DocumentRevisionLibrary;
-import com.onlyoffice.document.LocalDocumentStore;
+import com.onlyoffice.document.storage.DocumentFormat;
+import com.onlyoffice.document.storage.LocalDocumentStore;
+import com.onlyoffice.document.version.DocumentRevisionLibrary;
 import com.onlyoffice.report.ReportDocumentAccess;
 import com.onlyoffice.security.SessionIdentity;
 import com.onlyoffice.web.DownloadResponses;
+
 import org.springframework.core.io.FileSystemResource;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
@@ -22,11 +23,11 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
-import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import javax.servlet.http.HttpServletResponse;
 
 /**
  * 提供正式文档和临时预览的 PDF 输出，以及文档服务的限时取件。

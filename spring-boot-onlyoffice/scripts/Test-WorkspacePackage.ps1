@@ -80,13 +80,14 @@ $jar = Get-Item -LiteralPath $JarPath
 $sqlDir = (Get-Item -LiteralPath (Join-Path $PSScriptRoot '../src/main/resources/db')).FullName
 $scripts = @(Get-ChildItem -LiteralPath $sqlDir -File -Filter '*.sql')
 if (!$scripts.Count) { throw '缺少工作台 SQL 参考文件' }
+# 按业务分包后的类路径核验实现，保留原有的前端标识和协议检查。@author WangYunL 2026-12-23
 $features = [ordered]@{
-    'PDF 个人草稿' = @('editor/PdfFormDraftController', 'pdf-forms/drafts')
-    'Word 图文包' = @('conversion/WordMarkdownArchive', 'md-zip')
-    'Excel 清理空格' = @('document/WorkbookTrimSpaces', 'trim-spaces-')
-    'PPTX 提取幻灯片' = @('conversion/PresentationExtractController', 'presentation-extract')
-    'CSV 选列导出' = @('document/CsvPreviewSearch', 'csv/search/records', 'outputColumns')
-    'CSV 选列确认' = @('document/QuickPreviewController', 'X-Office-CSV-Projection', 'X-Office-CSV-Projection')
+    'PDF 个人草稿' = @('editor/form/PdfFormDraftController', 'pdf-forms/drafts')
+    'Word 图文包' = @('word/markdown/WordMarkdownArchive', 'md-zip')
+    'Excel 清理空格' = @('workbook/copy/WorkbookTrimSpaces', 'trim-spaces-')
+    'PPTX 提取幻灯片' = @('presentation/extract/PresentationExtractController', 'presentation-extract')
+    'CSV 选列导出' = @('document/csv/CsvPreviewSearch', 'csv/search/records', 'outputColumns')
+    'CSV 选列确认' = @('document/preview/QuickPreviewController', 'X-Office-CSV-Projection', 'X-Office-CSV-Projection')
 }
 $archive = [IO.Compression.ZipFile]::OpenRead($jar.FullName)
 try {

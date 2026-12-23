@@ -1,16 +1,17 @@
 package com.onlyoffice.editor;
 
-import com.onlyoffice.document.ComparisonDocxPackage;
-import com.onlyoffice.document.DocumentTemplateLibrary;
-import com.onlyoffice.document.LocalDocumentStore;
-import com.onlyoffice.integration.documentserver.DocumentServerClient;
-import com.onlyoffice.integration.external.ExternalDocumentSource;
-import com.onlyoffice.security.OnlyOfficeTokens;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.onlyoffice.document.comparison.ComparisonDocxPackage;
+import com.onlyoffice.document.storage.LocalDocumentStore;
+import com.onlyoffice.document.template.DocumentTemplateLibrary;
+import com.onlyoffice.editor.comparison.ComparisonDocuments;
+import com.onlyoffice.integration.documentserver.DocumentServerClient;
+import com.onlyoffice.integration.external.ExternalDocumentSource;
 import com.onlyoffice.report.ReportDocumentAccess;
+import com.onlyoffice.security.OnlyOfficeTokens;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -25,7 +26,7 @@ import java.util.Map;
 /** 协调编辑入口、保存回调和命令结果，文件和运行配置由独立组件负责。@author WangYunL */
 @Service
 public class OnlyOfficeEditorService {
-    static final String OVERWRITE = "overwrite";
+    public static final String OVERWRITE = "overwrite";
     static final String NEW_VERSION = "newVersion";
     static final String MODE_EDIT = "edit";
     private static final String MODE_VIEW = "view";
@@ -114,7 +115,7 @@ public class OnlyOfficeEditorService {
     }
 
     /** 为同一对快照分别签发原版查看配置，并保留合并修订视图使用的比较参数。@author WangYunL */
-    Map<String, Object> comparisonPreview(ComparisonDocuments documents, String userName) throws IOException {
+    public Map<String, Object> comparisonPreview(ComparisonDocuments documents, String userName) throws IOException {
         synchronized (reportAccess.writeLock()) {
             EditorSessions.Session original = sessions.open(documents.original, false, OVERWRITE, userName);
             EditorSessions.Session revised = null;
@@ -132,7 +133,7 @@ public class OnlyOfficeEditorService {
     }
 
     /** 反向比较复制已核验的不可变字节，现稿即使随后保存也不会进入本次比较。@author WangYunL */
-    Map<String, Object> reverseComparison(EditorSessions.PreviewPair pair, String userName) throws IOException {
+    public Map<String, Object> reverseComparison(EditorSessions.PreviewPair pair, String userName) throws IOException {
         EditorSessions.Session original = sessions.openPreparedViewer(pair.revised.document, pair.revised.snapshot, userName);
         EditorSessions.Session revised = null;
         try {
@@ -160,20 +161,20 @@ public class OnlyOfficeEditorService {
     }
 
     /** 核对预览持有人及输入顺序，下载时重新签发同一对不可变快照的地址。@author WangYunL */
-    ComparisonDocuments.SnapshotUrls comparisonSnapshots(String previewKey, ComparisonDocuments documents,
+    public ComparisonDocuments.SnapshotUrls comparisonSnapshots(String previewKey, ComparisonDocuments documents,
                                                          String userName) {
         EditorSessions.PreviewPair pair = comparisonSessions(previewKey, documents, userName);
         return comparisonSnapshotUrls(pair);
     }
 
     /** 已校验的预览会话可同时取文件路径和生成下载地址。@author WangYunL */
-    ComparisonDocuments.SnapshotUrls comparisonSnapshotUrls(EditorSessions.PreviewPair pair) {
+    public ComparisonDocuments.SnapshotUrls comparisonSnapshotUrls(EditorSessions.PreviewPair pair) {
         return new ComparisonDocuments.SnapshotUrls(configBuilder.sourceUrl(pair.original),
             configBuilder.sourceUrl(pair.revised));
     }
 
     /** 检查比较持有人、文件顺序与期限，供签名下载及原位标记共用。@author WangYunL */
-    EditorSessions.PreviewPair comparisonSessions(String previewKey, ComparisonDocuments documents, String userName) {
+    public EditorSessions.PreviewPair comparisonSessions(String previewKey, ComparisonDocuments documents, String userName) {
         EditorSessions.Session original = sessions.get(previewKey);
         EditorSessions.Session revised = original == null || original.comparisonTargetKey == null ? null
             : sessions.get(original.comparisonTargetKey);

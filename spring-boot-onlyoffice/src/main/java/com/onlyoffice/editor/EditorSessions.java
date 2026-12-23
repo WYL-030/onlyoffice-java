@@ -1,10 +1,11 @@
 package com.onlyoffice.editor;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.onlyoffice.config.OnlyOfficeProperties;
-import com.onlyoffice.conversion.ComparisonNavigation;
-import com.onlyoffice.document.DocumentTemplateLibrary;
-import com.onlyoffice.document.LocalDocumentStore;
+import com.onlyoffice.document.storage.LocalDocumentStore;
+import com.onlyoffice.document.template.DocumentTemplateLibrary;
 import com.onlyoffice.integration.external.ExternalDocumentSource;
+import com.onlyoffice.word.comparison.ComparisonNavigation;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -37,7 +38,7 @@ public class EditorSessions {
     }
 
     /** 同一文档在同一编辑周期复用 key，预览使用独立文件版本。@author WangYunL */
-    synchronized Session open(LocalDocumentStore.Document document, boolean edit, String saveMode, String userName)
+    public synchronized Session open(LocalDocumentStore.Document document, boolean edit, String saveMode, String userName)
         throws IOException {
         Session active = edit ? activeEditors.get(document.getId()) : null;
         if (edit && active != null && !active.finished && live(active)) {
@@ -107,7 +108,7 @@ public class EditorSessions {
         sources.original.markedPair = copies;
     }
 
-    Session get(String key) {
+    public Session get(String key) {
         Session session = sessions.get(key);
         return session != null && live(session) ? session : null;
     }
@@ -184,7 +185,7 @@ public class EditorSessions {
         }
     }
 
-    static String newKey() {
+    public static String newKey() {
         return UUID.randomUUID().toString().replace("-", "");
     }
 
@@ -193,9 +194,12 @@ public class EditorSessions {
     }
 
     /** 一次比较的有序会话对，只读源文件与生成的标记文件分别持有自己的键。@author WangYunL */
-    static class PreviewPair {
-        final Session original;
-        final Session revised;
+    public static class PreviewPair {
+        /** 比较预览中的原稿会话，仅供内部处理，不写入 JSON。@author WangYunL 2026-12-23 */
+        @JsonIgnore
+        public final Session original;
+        @JsonIgnore
+        public final Session revised;
 
         PreviewPair(Session original, Session revised) {
             this.original = original;
@@ -204,10 +208,12 @@ public class EditorSessions {
     }
 
     /** 在同一个缓存项内持有画布、书签及差异清单，供界面和下载共同使用。@author WangYunL */
-    static final class MarkedPair extends PreviewPair {
-        final ComparisonNavigation manifest;
+    public static final class MarkedPair extends PreviewPair {
+        @JsonIgnore
+        public final ComparisonNavigation manifest;
         /** 比较正文与差异清单的稳定指纹，首次读取时在本对象锁内计算。@author WangYunL */
-        final Map<String, String> reviewKeys = new HashMap<>(4);
+        @JsonIgnore
+        public final Map<String, String> reviewKeys = new HashMap<>(4);
         /** 续看使用的快照指纹在当前标记稿缓存锁内计算。@author WangYunL */
         String positionSourceKey;
 
@@ -218,16 +224,22 @@ public class EditorSessions {
     }
 
     /** 保存周期状态，复合变更由会话锁保护。@author WangYunL */
-    static final class Session {
-        final String key;
+    public static final class Session {
+        @JsonIgnore
+        public final String key;
         final String ticket = newKey();
-        final LocalDocumentStore.Document document;
-        final String resourceId;
-        final boolean edit;
+        @JsonIgnore
+        public final LocalDocumentStore.Document document;
+        @JsonIgnore
+        public final String resourceId;
+        @JsonIgnore
+        public final boolean edit;
         final String saveMode;
-        final String userName;
+        @JsonIgnore
+        public final String userName;
         final String resultVersionId = UUID.randomUUID().toString();
-        final Path snapshot;
+        @JsonIgnore
+        public final Path snapshot;
         /** 原稿只读会话绑定同一次比较的新版快照。@author WangYunL */
         volatile String comparisonTargetKey;
         /** 标记结果由原稿会话持有，读写均受该次比较的会话锁保护。@author WangYunL */

@@ -169,7 +169,7 @@ docker compose ps
 
 ### 数据库脚本
 
-H2 按[初始化清单](spring-boot-onlyoffice/src/main/java/com/onlyoffice/document/DocumentActivitySchema.java)自动建表。MySQL、Oracle 使用[数据库脚本目录](spring-boot-onlyoffice/src/main/resources/db)中对应的 `-mysql.sql`、`-oracle.sql` 文件。切换外部数据库前，请确认已配置相应 JDBC 驱动，在工作台专用库或 schema 中执行所需脚本。
+H2 按[初始化清单](spring-boot-onlyoffice/src/main/java/com/onlyoffice/document/activity/DocumentActivitySchema.java)自动建表。MySQL、Oracle 使用[数据库脚本目录](spring-boot-onlyoffice/src/main/resources/db)中对应的 `-mysql.sql`、`-oracle.sql` 文件。切换外部数据库前，请确认已配置相应 JDBC 驱动，在工作台专用库或 schema 中执行所需脚本。
 
 | 功能 | MySQL | Oracle |
 | --- | --- | --- |

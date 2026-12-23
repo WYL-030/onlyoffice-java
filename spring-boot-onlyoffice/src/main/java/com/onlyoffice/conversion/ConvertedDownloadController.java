@@ -2,8 +2,11 @@ package com.onlyoffice.conversion;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.onlyoffice.document.DocumentConversionCatalog;
-import com.onlyoffice.document.DocumentFormat;
-import com.onlyoffice.document.LocalDocumentStore;
+import com.onlyoffice.document.storage.DocumentFormat;
+import com.onlyoffice.document.storage.LocalDocumentStore;
+import com.onlyoffice.word.markdown.WordMarkdownArchive;
+import com.onlyoffice.word.markdown.WordMarkdownExport;
+
 import org.springframework.http.CacheControl;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -16,12 +19,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.concurrent.Semaphore;
+import javax.servlet.http.HttpServletResponse;
 
 /** 普通文件的直接格式下载，沿用转换队列的权限及可用格式。@author WangYunL */
 @RestController

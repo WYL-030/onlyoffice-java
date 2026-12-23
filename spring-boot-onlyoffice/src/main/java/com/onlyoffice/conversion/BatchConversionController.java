@@ -2,7 +2,8 @@ package com.onlyoffice.conversion;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.onlyoffice.document.DocumentConversionCatalog;
-import com.onlyoffice.document.LocalDocumentStore;
+import com.onlyoffice.document.storage.LocalDocumentStore;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

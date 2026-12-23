@@ -1,13 +1,14 @@
 package com.onlyoffice.conversion;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.databind.JsonNode;
-import com.onlyoffice.document.DocumentFormat;
-import com.onlyoffice.document.LocalDocumentStore;
+import com.onlyoffice.document.storage.DocumentFormat;
+import com.onlyoffice.document.storage.LocalDocumentStore;
 import com.onlyoffice.integration.documentserver.DocumentServerClient;
+
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.io.IOUtils;
 import org.apache.pdfbox.pdmodel.PDDocument;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -85,7 +86,7 @@ public class ConversionService {
     }
 
     /** 将同一次比较检查过的 PPTX 来源转为静态页面。@author WangYunL */
-    Result presentationComparisonPdf(ConversionSourceStore.Source source) {
+    public Result presentationComparisonPdf(ConversionSourceStore.Source source) {
         return convert(source, pdfName(null, source.name));
     }
 
@@ -152,7 +153,9 @@ public class ConversionService {
     /** 控制层完成文件输出后负责释放临时 PDF。@author WangYunL */
     public final class Result implements AutoCloseable {
         final String name;
-        final Path path;
+        /** 转换结果的临时文件路径，仅供内部处理，不写入 JSON。@author WangYunL 2026-12-23 */
+        @JsonIgnore
+        public final Path path;
 
         private Result(String name, Path path) {
             this.name = name;

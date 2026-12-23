@@ -1,6 +1,8 @@
 package com.onlyoffice.editor;
 
-import com.onlyoffice.document.DocumentDigest;
+import com.onlyoffice.document.storage.DocumentDigest;
+import com.onlyoffice.editor.form.PdfFormDraftStore;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;

@@ -2,7 +2,9 @@ package com.onlyoffice.editor;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.onlyoffice.document.DocumentDigest;
+import com.onlyoffice.document.storage.DocumentDigest;
+import com.onlyoffice.editor.comparison.ComparisonReviewService;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
@@ -16,7 +18,7 @@ import java.util.regex.Pattern;
 
 /** 以授权快照及清单条目核验定位目标，复用原有续看指纹。@author WangYunL */
 @Component
-final class ComparisonChangeTarget {
+public final class ComparisonChangeTarget {
     private static final String ID = "id";
     private static final String FINGERPRINT = "fingerprint";
     private static final Pattern CHANGE_ID = Pattern.compile("[A-Za-z0-9_-]{1,80}");
@@ -29,7 +31,7 @@ final class ComparisonChangeTarget {
     }
 
     /** 已经验证文件权限和会话归属的调用方才可以签出或核对差异指纹。@author WangYunL */
-    Map<String, String> link(EditorSessions.PreviewPair sources, EditorSessions.MarkedPair copies, JsonNode request) throws IOException {
+    public Map<String, String> link(EditorSessions.PreviewPair sources, EditorSessions.MarkedPair copies, JsonNode request) throws IOException {
         JsonNode idNode = request.path("changeId");
         String id = idNode.isTextual() ? idNode.textValue() : "";
         JsonNode expectedNode = request.path(FINGERPRINT);
@@ -53,7 +55,7 @@ final class ComparisonChangeTarget {
         return Collections.singletonMap(FINGERPRINT, value);
     }
 
-    static Map<String, String> locatable(List<Map<String, String>> changes, String id) {
+    public static Map<String, String> locatable(List<Map<String, String>> changes, String id) {
         for (Map<String, String> change : changes) {
             if (id.equals(change.get(ID)) && hasBookmark(change)) {
                 return change;
@@ -73,7 +75,7 @@ final class ComparisonChangeTarget {
     }
 
     /** 继续使用已保存的指纹格式并去除每次生成的随机书签前缀。@author WangYunL */
-    String fingerprint(EditorSessions.PreviewPair sources, EditorSessions.MarkedPair copies, Map<String, String> change)
+    public String fingerprint(EditorSessions.PreviewPair sources, EditorSessions.MarkedPair copies, Map<String, String> change)
         throws IOException {
         synchronized (copies) {
             if (copies.positionSourceKey == null) {

@@ -1,13 +1,13 @@
 package com.onlyoffice.integration.documentserver;
 
-import com.onlyoffice.config.OnlyOfficeProperties;
-import com.onlyoffice.document.DocumentFormat;
-import com.onlyoffice.security.OnlyOfficeTokens;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.springframework.http.MediaType;
+import com.onlyoffice.config.OnlyOfficeProperties;
+import com.onlyoffice.document.storage.DocumentFormat;
+import com.onlyoffice.security.OnlyOfficeTokens;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 

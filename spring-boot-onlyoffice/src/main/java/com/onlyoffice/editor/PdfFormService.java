@@ -3,18 +3,19 @@ package com.onlyoffice.editor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.onlyoffice.config.OnlyOfficeProperties;
-import com.onlyoffice.document.DocumentDigest;
-import com.onlyoffice.document.LocalDocumentStore;
-import com.onlyoffice.document.PdfFormSources;
+import com.onlyoffice.document.storage.DocumentDigest;
+import com.onlyoffice.document.storage.LocalDocumentStore;
+import com.onlyoffice.editor.form.PdfFormSources;
 import com.onlyoffice.integration.documentserver.DocumentServerClient;
 import com.onlyoffice.security.OnlyOfficeTokens;
 import com.onlyoffice.security.SessionIdentity;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.web.server.ResponseStatusException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -24,14 +25,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Collections;
-import java.util.List;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
 /** 管理独立填写会话和本人提交记录。@author WangYunL */
 @Service
-class PdfFormService {
+public class PdfFormService {
     private static final Logger LOG = LoggerFactory.getLogger(PdfFormService.class);
     static final String FILL_FORM = "fillForm";
     private static final String FILLING = "FILLING";
@@ -46,7 +47,7 @@ class PdfFormService {
     private static final int FORCE_SAVE = 6;
     private static final int FORCE_FAILURE = 7;
     private static final int FORM_SUBMIT = 3;
-    static final int MAX_FIELD_BYTES = 1048576;
+    public static final int MAX_FIELD_BYTES = 1048576;
     private static final int COPY_BUFFER_SIZE = 16384;
     private static final Pattern SESSION_ID = Pattern.compile("[0-9a-f]{32}");
     private final PdfFormSources sources;
@@ -75,7 +76,7 @@ class PdfFormService {
     }
 
     /** 每一次填写有独立文档 key 和快照。@author WangYunL */
-    Map<String, Object> open(String fileId) throws IOException {
+    public Map<String, Object> open(String fileId) throws IOException {
         LocalDocumentStore.Document source = sources.require(fileId);
         String owner = SessionIdentity.username();
         EditorSessions.Session session = sessions.open(source, false, FILL_FORM, owner);
@@ -95,11 +96,11 @@ class PdfFormService {
         }
     }
 
-    List<Map<String, Object>> list() {
+    public List<Map<String, Object>> list() {
         return records.list(currentOwner());
     }
 
-    Map<String, Object> status(String key) {
+    public Map<String, Object> status(String key) {
         String owner = SessionIdentity.username();
         EditorSessions.Session session = formSession(key);
         if (session != null && owner.equals(session.userName)) {
@@ -113,13 +114,13 @@ class PdfFormService {
         throw missing();
     }
 
-    Map<String, Object> detail(String id) throws IOException {
+    public Map<String, Object> detail(String id) throws IOException {
         Map<String, Object> record = requireRecord(id);
         record.put("fields", json.readTree(record.remove("fieldsJson").toString()));
         return record;
     }
 
-    byte[] result(String id) {
+    public byte[] result(String id) {
         byte[] pdf = records.pdf(currentOwner(), id);
         if (pdf == null) {
             throw missing();
@@ -127,7 +128,7 @@ class PdfFormService {
         return pdf;
     }
 
-    Map<String, Object> requireRecord(String id) {
+    public Map<String, Object> requireRecord(String id) {
         Map<String, Object> record = records.find(currentOwner(), id);
         if (record == null) {
             throw missing();
@@ -135,7 +136,7 @@ class PdfFormService {
         return record;
     }
 
-    Path preview(String id) {
+    public Path preview(String id) {
         return ownedForm(id).snapshot;
     }
 
@@ -150,7 +151,7 @@ class PdfFormService {
      * @author WangYunL
      * @since 2026-12-19
      */
-    Map<String, Object> submit(String id, JsonNode values, String draftRevision) throws IOException {
+    public Map<String, Object> submit(String id, JsonNode values, String draftRevision) throws IOException {
         EditorSessions.Session session = ownedForm(id);
         if (session.nativePdfForm) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "请在 ONLYOFFICE 填写器中提交此表单");
@@ -184,7 +185,7 @@ class PdfFormService {
      * @author WangYunL
      * @since 2026-12-19
      */
-    EditorSessions.Session ownedForm(String id) {
+    public EditorSessions.Session ownedForm(String id) {
         EditorSessions.Session session = formSession(id);
         if (session == null || !SessionIdentity.username().equals(session.userName)) {
             throw missing();
@@ -200,7 +201,7 @@ class PdfFormService {
      * @author WangYunL
      * @since 2026-12-19
      */
-    void requireDraftAccess(EditorSessions.Session session) throws IOException {
+    public void requireDraftAccess(EditorSessions.Session session) throws IOException {
         if (session.finished || formSession(session.key) != session) {
             throw missing();
         }
@@ -211,7 +212,7 @@ class PdfFormService {
     }
 
     /** 只将编辑器的原生提交回调写为结果，同一会话的重试返回原处理结果。@author WangYunL */
-    boolean callback(JsonNode posted, String ticket, String authorization) throws IOException {
+    public boolean callback(JsonNode posted, String ticket, String authorization) throws IOException {
         JsonNode payload = tokens.verifiedCallback(posted, authorization);
         String key = payload.path("key").asText();
         if (ticket == null || !SESSION_ID.matcher(ticket).matches() || !SESSION_ID.matcher(key).matches()) {
@@ -332,7 +333,7 @@ class PdfFormService {
         }
     }
 
-    static long copyLimited(InputStream input, OutputStream output, long limit) throws IOException {
+    public static long copyLimited(InputStream input, OutputStream output, long limit) throws IOException {
         byte[] buffer = new byte[COPY_BUFFER_SIZE];
         long total = 0;
         int count;
@@ -358,7 +359,7 @@ class PdfFormService {
      * @author WangYunL
      * @since 2026-12-19
      */
-    static String currentOwner() {
+    public static String currentOwner() {
         return DocumentDigest.sha256(SessionIdentity.username());
     }
 

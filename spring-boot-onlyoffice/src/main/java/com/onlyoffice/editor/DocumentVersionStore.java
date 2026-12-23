@@ -1,13 +1,13 @@
 package com.onlyoffice.editor;
 
-import com.onlyoffice.config.OnlyOfficeProperties;
-import com.onlyoffice.document.DocumentDigest;
-import com.onlyoffice.document.LocalDocumentStore;
-import com.onlyoffice.security.OnlyOfficeTokens;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.onlyoffice.config.OnlyOfficeProperties;
+import com.onlyoffice.document.storage.DocumentDigest;
+import com.onlyoffice.document.storage.LocalDocumentStore;
+import com.onlyoffice.security.OnlyOfficeTokens;
+
 import org.springframework.stereotype.Repository;
 
 import java.io.IOException;

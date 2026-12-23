@@ -1,8 +1,9 @@
 package com.onlyoffice.conversion;
 
-import com.onlyoffice.document.DocumentFormat;
-import com.onlyoffice.document.LocalDocumentStore;
+import com.onlyoffice.document.storage.DocumentFormat;
+import com.onlyoffice.document.storage.LocalDocumentStore;
 import com.onlyoffice.integration.documentserver.DocumentServerClient;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;

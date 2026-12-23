@@ -1,17 +1,19 @@
 package com.onlyoffice.editor;
 
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.onlyoffice.editor.form.PdfFormFields;
+
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDResources;
 import org.apache.pdfbox.pdmodel.font.PDType0Font;
 import org.apache.pdfbox.pdmodel.interactive.form.PDAcroForm;
-import org.apache.pdfbox.pdmodel.interactive.form.PDField;
 import org.apache.pdfbox.pdmodel.interactive.form.PDCheckBox;
+import org.apache.pdfbox.pdmodel.interactive.form.PDField;
 import org.apache.pdfbox.pdmodel.interactive.form.PDSignatureField;
 import org.apache.pdfbox.pdmodel.interactive.form.PDTerminalField;
 import org.apache.pdfbox.pdmodel.interactive.form.PDVariableText;
@@ -27,12 +29,12 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** 检查 AcroForm 在实际快照中的字段，并核验提交结果是否为 PDF。@author WangYunL */
-final class PdfFormDocument {
+public final class PdfFormDocument {
     private static final Pattern TEXT_FONT = Pattern.compile("/[^\\s]+\\s+([0-9.+-]+)\\s+Tf");
     private PdfFormDocument() {
     }
 
-    static ObjectNode inspect(Path path) {
+    public static ObjectNode inspect(Path path) {
         try (PDDocument pdf = Loader.loadPDF(path.toFile())) {
             PDAcroForm form = pdf.getDocumentCatalog().getAcroForm(null);
             ObjectNode result = JsonNodeFactory.instance.objectNode();

@@ -1,17 +1,17 @@
 package com.onlyoffice.editor;
 
-import com.onlyoffice.config.OnlyOfficeProperties;
-import com.onlyoffice.document.DocumentRevisionLibrary;
-import com.onlyoffice.document.DocumentTemplateLibrary;
-import com.onlyoffice.document.LocalDocumentStore;
-import com.onlyoffice.integration.documentserver.DocumentServerClient;
-import com.onlyoffice.integration.external.ExternalDocumentSource;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.onlyoffice.config.OnlyOfficeProperties;
+import com.onlyoffice.document.storage.LocalDocumentStore;
+import com.onlyoffice.document.template.DocumentTemplateLibrary;
+import com.onlyoffice.document.version.DocumentRevisionLibrary;
+import com.onlyoffice.integration.documentserver.DocumentServerClient;
+import com.onlyoffice.integration.external.ExternalDocumentSource;
 import com.onlyoffice.report.ReportDocumentAccess;
 import com.onlyoffice.security.SessionIdentity;
 import com.onlyoffice.web.DownloadResponses;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.FileSystemResource;
@@ -26,10 +26,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
-import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.util.Collections;
 import java.util.Map;
+import javax.servlet.http.HttpServletRequest;
 
 /** ONLYOFFICE 配置、状态、回调和签名文件路由。@author WangYunL */
 @RestController

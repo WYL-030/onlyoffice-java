@@ -1,17 +1,18 @@
 package com.onlyoffice.editor;
 
 import com.onlyoffice.config.OnlyOfficeProperties;
+import com.onlyoffice.editor.form.PdfFormController;
 import com.onlyoffice.security.OnlyOfficeTokens;
 
 import org.springframework.stereotype.Component;
 
-import java.util.LinkedHashMap;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
 /** 从本地会话组装只读或编辑器配置，签发 Document Server 文件地址。@author WangYunL */
 @Component
-class EditorConfigBuilder {
+public class EditorConfigBuilder {
     private static final String NAVIGATION_GUID = "asc.{FC7CD938-6D8A-4F93-A308-ADC9FD1EE8CE}";
     /** 入口加入资源版本，防止旧清单继续加载不含滚动适配器的页面。@author WangYunL */
     private static final String NAVIGATION_PATH = "/sdkjs-plugins/office-compare-navigation/config.json?v=1.4.2";
@@ -146,7 +147,7 @@ class EditorConfigBuilder {
     }
 
     /** 生成 Document Server 可以读取的限时快照地址。@author WangYunL */
-    String sourceUrl(EditorSessions.Session session) {
+    public String sourceUrl(EditorSessions.Session session) {
         long expireAt = System.currentTimeMillis() + properties.getSessionTtlSeconds() * 1000L;
         return OnlyOfficeProperties.base(properties.getCallbackBaseUrl()) + "/api/onlyoffice/file/" + session.key
             + "?expireAt=" + expireAt + "&signature=" + tokens.downloadSignature(session.key, expireAt);

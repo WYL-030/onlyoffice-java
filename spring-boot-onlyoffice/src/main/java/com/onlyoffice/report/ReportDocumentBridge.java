@@ -1,7 +1,7 @@
 package com.onlyoffice.report;
 
 import com.onlyoffice.conversion.ConversionService;
-import com.onlyoffice.document.LocalDocumentStore;
+import com.onlyoffice.document.storage.LocalDocumentStore;
 import com.onlyoffice.editor.EditorSessions;
 import com.onlyoffice.editor.OnlyOfficeEditorService;
 

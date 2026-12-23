@@ -1,7 +1,8 @@
 package com.onlyoffice.editor;
 
-import com.onlyoffice.document.LocalDocumentStore;
+import com.onlyoffice.document.storage.LocalDocumentStore;
 import com.onlyoffice.security.SessionIdentity;
+
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;

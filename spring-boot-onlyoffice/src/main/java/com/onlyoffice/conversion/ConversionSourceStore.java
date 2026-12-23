@@ -1,8 +1,9 @@
 package com.onlyoffice.conversion;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.onlyoffice.config.OnlyOfficeProperties;
-import com.onlyoffice.document.DocumentFormat;
-import com.onlyoffice.document.LocalDocumentStore;
+import com.onlyoffice.document.storage.DocumentFormat;
+import com.onlyoffice.document.storage.LocalDocumentStore;
 import com.onlyoffice.security.OnlyOfficeTokens;
 
 import org.slf4j.Logger;
@@ -28,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * @author WangYunL
  */
 @Component
-class ConversionSourceStore {
+public class ConversionSourceStore {
     private static final Logger LOG = LoggerFactory.getLogger(ConversionSourceStore.class);
     private static final long SOURCE_TTL_MILLIS = 120000L;
     private static final int BUFFER_SIZE = 16384;
@@ -51,13 +52,13 @@ class ConversionSourceStore {
         clearPreviousFiles();
     }
 
-    Source registerDocument(LocalDocumentStore.Document document) throws IOException {
+    public Source registerDocument(LocalDocumentStore.Document document) throws IOException {
         String key = newKey();
         return register(key, document.getName(), document.format(), documentStore.snapshot(document, key));
     }
 
     /** 复制本次预览上传内容，避免临时文件进入正式文件库。@author WangYunL */
-    Source registerPreview(String name, InputStream input) throws IOException {
+    public Source registerPreview(String name, InputStream input) throws IOException {
         return registerTemporary(name, DocumentFormat.DOCX, input);
     }
 
@@ -67,12 +68,12 @@ class ConversionSourceStore {
     }
 
     /** 幻灯片比较使用一次性签名来源，保持正式演示文稿不变。@author WangYunL */
-    Source registerPresentationPreview(String name, InputStream input) throws IOException {
+    public Source registerPresentationPreview(String name, InputStream input) throws IOException {
         return registerTemporary(name, DocumentFormat.PPTX, input);
     }
 
     /** 生成器通过原有签名取件路由读取脚本，脚本随请求结束注销。@author WangYunL */
-    Source registerComparisonScript(InputStream script) throws IOException {
+    public Source registerComparisonScript(InputStream script) throws IOException {
         return registerTemporary("comparison.docbuilder", DocumentFormat.TXT, script);
     }
 
@@ -96,27 +97,27 @@ class ConversionSourceStore {
         return source;
     }
 
-    String sourceUrl(Source source) {
+    public String sourceUrl(Source source) {
         return callbackBase + "/api/onlyoffice/conversion/source/" + source.key + "?expireAt=" + source.expiresAt
             + "&signature=" + tokens.downloadSignature(source.key, source.expiresAt);
     }
 
-    Path createResultFile() {
+    public Path createResultFile() {
         return temporaryDirectory.resolve("result-" + newKey() + ".pdf");
     }
 
     /** 将比较修订稿与 PDF 暂存在同一受控目录。@author WangYunL */
-    Path createComparisonFile() {
+    public Path createComparisonFile() {
         return temporaryDirectory.resolve("result-" + newKey() + ".docx");
     }
 
     /** 暂存仅供幻灯片比较渲染使用的展开版。@author WangYunL */
-    Path createPresentationFile() {
+    public Path createPresentationFile() {
         return temporaryDirectory.resolve("result-" + newKey() + ".pptx");
     }
 
     /** 按上限流式复制，并检查服务端声明的长度，避免提供截断产物。@author WangYunL */
-    void copyLimited(InputStream input, Path target, long expectedBytes) throws IOException {
+    public void copyLimited(InputStream input, Path target, long expectedBytes) throws IOException {
         long totalBytes = 0;
         byte[] buffer = new byte[BUFFER_SIZE];
         try (OutputStream output = Files.newOutputStream(target)) {
@@ -137,7 +138,7 @@ class ConversionSourceStore {
         }
     }
 
-    void removeFile(Path path) {
+    public void removeFile(Path path) {
         try {
             Files.deleteIfExists(path);
         } catch (IOException e) {
@@ -168,11 +169,14 @@ class ConversionSourceStore {
     }
 
     /** 临时转换的文件来源以及供文档服务拉取的有效期。@author WangYunL */
-    final class Source implements AutoCloseable {
+    public final class Source implements AutoCloseable {
         final String key;
-        final String name;
+        /** 转换源的文件名，仅供内部处理，不写入 JSON。@author WangYunL 2026-12-23 */
+        @JsonIgnore
+        public final String name;
         final DocumentFormat format;
-        final Path path;
+        @JsonIgnore
+        public final Path path;
         final long expiresAt = System.currentTimeMillis() + SOURCE_TTL_MILLIS;
 
         private Source(String key, String name, DocumentFormat format, Path path) {

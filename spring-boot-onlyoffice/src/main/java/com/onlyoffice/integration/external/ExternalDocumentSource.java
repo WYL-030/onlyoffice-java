@@ -1,6 +1,6 @@
 package com.onlyoffice.integration.external;
 
-import com.onlyoffice.document.DocumentFormat;
+import com.onlyoffice.document.storage.DocumentFormat;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
